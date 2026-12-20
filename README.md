@@ -10,7 +10,7 @@
 [![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript)
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)](https://developer.mozilla.org/zh-CN/docs/Web/HTML)
 [![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)](https://developer.mozilla.org/zh-CN/docs/Web/CSS)
-[![License](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
+[![License](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 [![Stars](https://img.shields.io/github/stars/HY916-cn/uno?logo=github&label=Stars)](https://github.com/HY916-cn/uno/stargazers)
 [![Forks](https://img.shields.io/github/forks/HY916-cn/uno?logo=github&label=Forks)](https://github.com/HY916-cn/uno/network/members)
@@ -135,6 +135,6 @@ pm2 save
 
 ## License
 
-本项目基于 [MIT](LICENSE) 协议开源。
+本项目采用 [MITNC-1.0](LICENSE) 协议授权。
 
 2025~2026 ©HaoyuHuang All rights reserved.
