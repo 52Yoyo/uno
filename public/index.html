@@ -149,7 +149,6 @@
         /* 换手玩家列表：悬浮不放大以免溢出触发横向滚动 */
         #swap-target-list button:hover { transform: none; }
         #swap-target-list button:active { transform: scale(0.97); }
-        /* 版本三选一分段选择器 */
         /* 游戏版本分段选择器（支持多个版本换行） */
         .version-selector { display: flex; flex-wrap: wrap; gap: 8px; }
         .version-btn { flex: 1 1 28%; min-width: 76px; padding: 9px 4px; font-size: 13px; }
@@ -1192,9 +1191,9 @@
             ],
             expansion: [
                 { title: '数字牌', note: '四色 0-9', cards: [{ color: 'red', type: '3' }, { color: 'yellow', type: '5' }, { color: 'blue', type: '7' }, { color: 'green', type: '9' }] },
-                { title: '经典行动牌', cards: [{ color: 'red', type: 'skip' }, { color: 'blue', type: 'reverse' }, { color: 'green', type: '+2' }, { color: 'yellow', type: '+4' }] },
+                { title: '经典行动牌', cards: [{ color: 'red', type: 'skip' }, { color: 'blue', type: 'reverse' }, { color: 'green', type: '+2' }, { color: 'yellow', type: '+2' }] },
                 { title: '改版行动牌', cards: [{ color: 'red', type: 'attack' }, { color: 'blue', type: 'attack' }, { color: 'green', type: 'pop' }, { color: 'yellow', type: 'pop' }] },
-                { title: '改版万能牌', cards: [{ color: 'black', type: 'wild-attack' }, { color: 'black', type: 'wild-flex' }, { color: 'black', type: 'wild-bluff' }, { color: 'black', type: 'wild' }] }
+                { title: '万能牌', cards: [{ color: 'black', type: 'wild' }, { color: 'black', type: '+4' }, { color: 'black', type: 'wild-attack' }, { color: 'black', type: 'wild-flex' }, { color: 'black', type: 'wild-bluff' }] }
             ]
         };
         function renderRuleCategories(containerId, cats) {
@@ -2081,8 +2080,14 @@
                     guide.classList.remove('show');
                     if (currentRoom.state === 'ingame') {
                         const curName = currentPlayer ? currentPlayer.name : '';
+                        const pendingFlex = currentRoom.pendingFlex;
+                        const flexPlayer = pendingFlex ? currentRoom.players.find(p => p.id === pendingFlex.playerId) : null;
+                        const flexName = (flexPlayer && flexPlayer.name) || curName;
                         if (isMyTurn && !isSpectator) {
-                            if (stack > 0) {
+                            if (pendingFlex) {
+                                guide.innerText = '请在弹出的窗口中选择要变色的牌，或点击「不改变颜色」';
+                                guide.classList.add('show');
+                            } else if (stack > 0) {
                                 guide.innerText = `点击牌堆接下 ${stack} 张，或叠出更大的加牌`;
                                 guide.classList.add('show');
                             } else if (pendingDraw) {
@@ -2101,7 +2106,10 @@
                             }
                         } else {
                             // 非本人回合：对复杂过程给出持续状态提示（复用抽牌提示元素）
-                            if (stack > 0) {
+                            if (pendingFlex) {
+                                guide.innerText = `${flexName} 正在选择要变色的牌`;
+                                guide.classList.add('show');
+                            } else if (stack > 0) {
                                 guide.innerText = `${curName} 正面对叠加的 ${stack} 张罚牌`;
                                 guide.classList.add('show');
                             } else if (pendingDraw) {

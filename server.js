@@ -281,6 +281,7 @@ function broadcastRoom(roomId) {
         drawStack: room.drawStack || 0,
         stackValue: room.stackValue || 0,
         pendingDraw: room.pendingDraw || null,
+        pendingFlex: room.pendingFlex || null,
         frozen: !!room.frozen,
         state: room.state,
         switchTargetIndex: room.switchTargetIndex,
@@ -1386,8 +1387,9 @@ wss.on('connection', (ws, req) => {
                 return;
             }
 
-            // 灵活变色选牌挂起期间：除选牌/聊天/离开外，屏蔽其它操作（含摸牌/出牌/跳过/催促）
-            if (clientData.roomId && data.type !== 'flex_recolor' && data.type !== 'chat' && data.type !== 'leave_room' && data.type !== 'return_lobby') {
+            // 灵活变色选牌挂起期间：仅放行选牌、聊天、离开/回大厅，以及不改变牌局状态的催促与观战切换；其余操作（摸牌/出牌/跳过等）一律屏蔽
+            if (clientData.roomId && data.type !== 'flex_recolor' && data.type !== 'chat' && data.type !== 'leave_room' && data.type !== 'return_lobby'
+                && data.type !== 'urge' && data.type !== 'change_spectator_target') {
                 const _pfRoom = rooms.get(clientData.roomId);
                 if (_pfRoom && _pfRoom.pendingFlex && _pfRoom.state === 'ingame') return;
             }
